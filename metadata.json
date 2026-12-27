@@ -1,0 +1,6 @@
+{
+  "name": "Luxury Resort 3D Experience",
+  "description": "An immersive scroll-driven 3D architectural resort journey with custom GLSL water shaders, procedural PBR materials, and configurable hospitality content.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

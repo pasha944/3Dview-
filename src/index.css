@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --resort-teal: #123c36;
+  --resort-teal-deep: #0b2622;
+  --resort-ivory: #f3efe5;
+  --resort-stone: #c8bba7;
+  --resort-walnut: #39261d;
+  --resort-gold: #c5a15b;
+  --resort-foliage: #536b4c;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, sans-serif;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--resort-teal);
+  color: var(--resort-ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--resort-teal);
+  color: var(--resort-ivory);
+  margin: 0;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Tactile physical button response */
+.btn-tactile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  transition:
+    transform 180ms var(--ease-settle),
+    background-color 180ms var(--ease-settle),
+    border-color 180ms var(--ease-settle),
+    color 180ms var(--ease-settle);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-tactile:hover {
+  transform: translateY(-1px);
+}
+
+.btn-tactile:active {
+  transform: translateY(0px) scale(0.975);
+}
+
+.btn-tactile .btn-arrow {
+  transition: transform 200ms var(--ease-settle);
+}
+
+.btn-tactile:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Visible accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--resort-gold);
+  outline-offset: 3px;
+}
+
+/* Subtle line-by-line editorial entrance */
+.reveal-line {
+  transition:
+    opacity 640ms var(--ease-settle),
+    transform 720ms var(--ease-settle);
+  will-change: opacity, transform;
+}
+
+.reveal-line-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-line-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Editorial nav link underline */
+.nav-link-editorial {
+  position: relative;
+}
+
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--resort-gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms var(--ease-settle);
+}
+
+.nav-link-editorial:hover::after,
+.nav-link-editorial[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-line {
+    transition: opacity 220ms ease !important;
+    transform: none !important;
+  }
+
+  .btn-tactile,
+  .btn-tactile .btn-arrow {
+    transition: background-color 150ms ease, color 150ms ease !important;
+    transform: none !important;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--resort-teal-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 187, 167, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 161, 91, 0.65);
+}
+
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+}

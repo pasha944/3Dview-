@@ -1,0 +1,439 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private authenticated guest profile record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Guest Review",
+      "description": "Public verified guest rating and review for a resort location or restaurant (no PII).",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "locationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "visitType": {
+          "type": "string",
+          "enum": ["stay", "dining", "spa", "event"]
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Star rating between 1 and 5"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorUid",
+        "authorName",
+        "locationId",
+        "visitType",
+        "rating",
+        "title",
+        "comment",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RestaurantSlot": {
+      "title": "Restaurant Availability Slot",
+      "description": "Public non-PII seating capacity counter for one restaurant date and time slot.",
+      "type": "object",
+      "properties": {
+        "locationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "slotCode": {
+          "type": "string",
+          "enum": ["1230", "1400", "1830", "2000", "2130"]
+        },
+        "totalTables": {
+          "type": "integer"
+        },
+        "bookedTables": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "locationId",
+        "restaurantId",
+        "date",
+        "slotCode",
+        "totalTables",
+        "bookedTables",
+        "updatedAt"
+      ]
+    },
+    "RoomAvailability": {
+      "title": "Room Availability Counter",
+      "description": "Public non-PII room inventory counter for one location, room category, and night.",
+      "type": "object",
+      "properties": {
+        "locationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomId": {
+          "type": "string",
+          "enum": ["deluxe", "premium", "villa", "family"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "totalRooms": {
+          "type": "integer"
+        },
+        "bookedRooms": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "locationId",
+        "roomId",
+        "date",
+        "totalRooms",
+        "bookedRooms",
+        "updatedAt"
+      ]
+    },
+    "HotelBooking": {
+      "title": "Hotel Booking",
+      "description": "Private guest hotel reservation record (owner-only PII access).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "guestEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "locationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "locationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "roomId": {
+          "type": "string",
+          "enum": ["deluxe", "premium", "villa", "family"]
+        },
+        "roomName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "availSlotId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "checkIn": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "checkOut": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "nights": {
+          "type": "integer"
+        },
+        "guests": {
+          "type": "integer"
+        },
+        "pricePerNight": {
+          "type": "number"
+        },
+        "totalPrice": {
+          "type": "number"
+        },
+        "specialRequests": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "confirmationCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "guestName",
+        "guestEmail",
+        "locationId",
+        "locationName",
+        "roomId",
+        "roomName",
+        "availSlotId",
+        "checkIn",
+        "checkOut",
+        "nights",
+        "guests",
+        "pricePerNight",
+        "totalPrice",
+        "specialRequests",
+        "confirmationCode",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RestaurantReservation": {
+      "title": "Restaurant Reservation",
+      "description": "Private guest table reservation record (owner-only PII access).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "guestEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "locationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "locationName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "restaurantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "restaurantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "slotId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "slotCode": {
+          "type": "string",
+          "enum": ["1230", "1400", "1830", "2000", "2130"]
+        },
+        "slotLabel": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20
+        },
+        "partySize": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "confirmationCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "guestName",
+        "guestEmail",
+        "locationId",
+        "locationName",
+        "restaurantId",
+        "restaurantName",
+        "slotId",
+        "date",
+        "slotCode",
+        "slotLabel",
+        "partySize",
+        "notes",
+        "confirmationCode",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private guest profile indexed by Firebase Auth UID."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public guest ratings and reviews for resort locations and restaurants."
+    },
+    "/restaurant_slots/{slotId}": {
+      "schema": { "$ref": "#/entities/RestaurantSlot" },
+      "description": "Non-PII restaurant seating availability counters per location, restaurant, date, and time slot."
+    },
+    "/room_availability/{availId}": {
+      "schema": { "$ref": "#/entities/RoomAvailability" },
+      "description": "Non-PII hotel room inventory counters per location, room type, and night."
+    },
+    "/hotel_bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/HotelBooking" },
+      "description": "Owner-only private hotel room reservations."
+    },
+    "/restaurant_reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/RestaurantReservation" },
+      "description": "Owner-only private restaurant table reservations."
+    }
+  }
+}
